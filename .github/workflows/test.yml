@@ -72,6 +72,32 @@ jobs:
       - name: Check diff
         run: git diff
 
+  # Annotated tags must not leave the peeled suffix "^{}" in the version.
+  # v1.4.0-rc1 is an annotated tag; newer terraform tags are lightweight.
+  # Do not anchor the include pattern with "$", or it hides the peeled entry.
+  tagged_prerelease_version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/
+        id: depup
+        with:
+          file: testdata/testfile
+          version_name: TERRAFORM_VERSION
+          repo: hashicorp/terraform
+          tag: true
+          include: '^1\.4\.0-rc1'
+          exclude: '' # empty
+      - name: Check diff
+        run: git diff
+      - name: Check version
+        env:
+          LATEST: ${{ steps.depup.outputs.latest }}
+        run: |
+          echo "latest: ${LATEST}"
+          test "${LATEST}" = "1.4.0-rc1"
+          grep -Fx "TERRAFORM_VERSION=1.4.0-rc1" testdata/testfile
+
   include:
     runs-on: ubuntu-latest
     steps:
