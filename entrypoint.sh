@@ -28,10 +28,11 @@ list_releases() {
   fi
 }
 
-# Return version list from tags(refs/tags/vA.B.C and vA.B.C^{}) or releases
+# Return version list from tags(refs/tags/vA.B.C) or releases.
+# --refs omits peeled entries of annotated tags (refs/tags/vA.B.C^{}).
 list_versions() {
   if [ "${INPUT_TAG:-false}" = "true" ]; then
-    git ls-remote -q --tags "https://github.com/${REPO}.git" | awk '{ print $2 }'
+    git ls-remote -q --tags --refs "https://github.com/${REPO}.git" | awk '{ print $2 }'
   else
     list_releases |  jq -r '.[] | .tag_name'
   fi
