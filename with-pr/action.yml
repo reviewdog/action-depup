@@ -68,6 +68,7 @@ runs:
         branch: depup/${{ steps.depup.outputs.repo }}
         base: ${{ github.event.repository.default_branch }}
         labels: ${{ inputs.labels }}
+        sign-commits: true
 
 # Ref: https://haya14busa.github.io/github-action-brandings/
 branding:
