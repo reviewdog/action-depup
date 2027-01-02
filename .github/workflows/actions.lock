@@ -16,7 +16,7 @@ workflows:
     '.github/workflows/reviewdog.yml':
         - 'actions/checkout@v7.0.1'
         - 'haya14busa/action-cond@v1.2.1'
-        - 'reviewdog/action-hadolint@v1.59.0'
+        - 'reviewdog/action-hadolint@v1.60.0'
         - 'reviewdog/action-shellcheck@v1.36.1'
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
@@ -46,9 +46,9 @@ dependencies:
         commit: 'sha1-e5b5aa8e18f676760a46ca8f5678522165749f77'
         owner_id: 18365890
         repo_id: 197176365
-    'reviewdog/action-hadolint@v1.59.0':
-        ref: 'v1.59.0'
-        commit: 'sha1-bebc46c4913984a56206be1a127c37470bc54b75'
+    'reviewdog/action-hadolint@v1.60.0':
+        ref: 'v1.60.0'
+        commit: 'sha1-c7549a1ff4975c860733a07f160dd4024284d651'
         owner_id: 48765237
         repo_id: 226392298
     'reviewdog/action-setup@d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f':
